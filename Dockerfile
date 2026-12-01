@@ -13,7 +13,7 @@ COPY . .
 RUN npm run build
 
 # Policy stage
-FROM registry.redhat.io/ubi9/ubi@sha256:6636b79fba9e5044360366f189333c30b5ce528efd92c40c68b074592b971fcd AS policy
+FROM registry.redhat.io/ubi9/ubi@sha256:d23de56b875028e6e557a45a635792feecae22f74fe7794dba41198cae0cc16b AS policy
 RUN update-crypto-policies --set DEFAULT:PQ
 
 # Production Stage
