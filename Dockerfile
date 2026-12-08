@@ -1,5 +1,5 @@
 # Builder Stage
-FROM registry.redhat.io/rhel9/nodejs-24-minimal@sha256:0fd994381701dbe62351188b633774e6496b4966527579140285e0fe51a206a2 as builder
+FROM registry.redhat.io/rhel9/nodejs-24-minimal@sha256:35aab9c8c7230aaeb7f0bba74f1c01e03d1a8df844b864ea2499fdf83839dc8d as builder
 USER root
 
 COPY package.json package-lock.json ./
@@ -13,11 +13,11 @@ COPY . .
 RUN npm run build
 
 # Policy stage
-FROM registry.redhat.io/ubi9/ubi@sha256:d23de56b875028e6e557a45a635792feecae22f74fe7794dba41198cae0cc16b AS policy
+FROM registry.redhat.io/ubi9/ubi@sha256:7e9e550cff08de263c70e4808b5d93d3cc9efd371e23e5ef2700919896696609 AS policy
 RUN update-crypto-policies --set DEFAULT:PQ
 
 # Production Stage
-FROM registry.redhat.io/rhel9/nodejs-24-minimal@sha256:0fd994381701dbe62351188b633774e6496b4966527579140285e0fe51a206a2 as production
+FROM registry.redhat.io/rhel9/nodejs-24-minimal@sha256:35aab9c8c7230aaeb7f0bba74f1c01e03d1a8df844b864ea2499fdf83839dc8d as production
 
 COPY --from=policy /etc/crypto-policies/back-ends/ /etc/crypto-policies/back-ends/
 COPY --from=policy /etc/crypto-policies/state/ /etc/crypto-policies/state/
