@@ -3,6 +3,8 @@ import { useRekorBaseUrl } from "../api/context";
 import {
 	Modal,
 	ModalVariant,
+	ModalHeader,
+	ModalFooter,
 	Button,
 	TextInput,
 	Form,
@@ -62,36 +64,18 @@ export function Settings({
 	return (
 		<Modal
 			variant={ModalVariant.small}
-			title="Settings"
 			isOpen={open}
 			onClose={handleClose}
 			data-testid="settings-modal"
-			actions={[
-				<Button
-					key="confirm"
-					variant="primary"
-					onClick={onSave}
-					data-testid={"settings-confirm-button"}
-				>
-					Confirm
-				</Button>,
-				<Button
-					key="cancel"
-					variant="link"
-					onClick={handleClose}
-					data-testid={"settings-close-button"}
-				>
-					Cancel
-				</Button>,
-			]}
 		>
+			<ModalHeader title="Settings" />
 			<Form
 				id="settings-form"
 				onSubmit={handleSubmit}
 			>
 				<FormGroup
 					label="Override Rekor Endpoint"
-					labelIcon={
+					labelHelp={
 						<Popover bodyContent={"Specify your private Rekor endpoint URL."}>
 							<button
 								type="button"
@@ -143,6 +127,22 @@ export function Settings({
 					style={{ display: "none" }}
 				></button>
 			</Form>
+			<ModalFooter>
+				<Button
+					variant="primary"
+					onClick={onSave}
+					data-testid="settings-confirm-button"
+				>
+					Confirm
+				</Button>
+				<Button
+					variant="link"
+					onClick={handleClose}
+					data-testid="settings-close-button"
+				>
+					Cancel
+				</Button>
+			</ModalFooter>
 		</Modal>
 	);
 }

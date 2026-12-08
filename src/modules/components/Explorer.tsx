@@ -14,8 +14,8 @@ import {
 	Alert,
 	Flex,
 	Spinner,
-	Text,
-	TextVariants,
+	Content,
+	ContentVariants,
 	Pagination,
 } from "@patternfly/react-core";
 
@@ -88,9 +88,9 @@ function RekorList({
 
 	return (
 		<div style={{ margin: "2em auto" }}>
-			<Text component={TextVariants.p}>
+			<Content component={ContentVariants.p}>
 				Showing {firstItem} - {lastItem} of {rekorEntries.totalCount}
-			</Text>
+			</Content>
 
 			{rekorEntries.entries.map(entry => (
 				<Entry

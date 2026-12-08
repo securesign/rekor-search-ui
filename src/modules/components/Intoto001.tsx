@@ -4,7 +4,7 @@ import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { atomDark } from "react-syntax-highlighter/dist/cjs/styles/prism";
 import { IntotoV001Schema } from "rekor";
 import { decodex509 } from "../x509/decode";
-import { Panel, Text, TextVariants } from "@patternfly/react-core";
+import { Panel, Content, ContentVariants } from "@patternfly/react-core";
 
 export function IntotoViewer001({ intoto }: { intoto: IntotoV001Schema }) {
 	const certContent = window.atob(intoto.publicKey || "");
@@ -16,15 +16,15 @@ export function IntotoViewer001({ intoto }: { intoto: IntotoV001Schema }) {
 	if (certContent.includes("BEGIN CERTIFICATE")) {
 		publicKey.title = "Public Key Certificate";
 		publicKey.content = dump(decodex509(certContent), {
-			noArrayIndent: true,
+			seqNoIndent: true,
 			lineWidth: -1,
 		});
 	}
 
 	return (
 		<Panel>
-			<Text
-				component={TextVariants.h5}
+			<Content
+				component={ContentVariants.h5}
 				style={{ paddingTop: "1.5em", paddingBottom: "1.5em" }}
 			>
 				<NextLink
@@ -33,7 +33,7 @@ export function IntotoViewer001({ intoto }: { intoto: IntotoV001Schema }) {
 				>
 					Hash
 				</NextLink>
-			</Text>
+			</Content>
 
 			<SyntaxHighlighter
 				language="text"
@@ -42,24 +42,24 @@ export function IntotoViewer001({ intoto }: { intoto: IntotoV001Schema }) {
 				{`${intoto.content.payloadHash?.algorithm}:${intoto.content.payloadHash?.value}`}
 			</SyntaxHighlighter>
 
-			<Text
-				component={TextVariants.h5}
+			<Content
+				component={ContentVariants.h5}
 				style={{ paddingTop: "1.5em", paddingBottom: "1.5em" }}
 			>
 				Signature
-			</Text>
+			</Content>
 			<SyntaxHighlighter
 				language="text"
 				style={atomDark}
 			>
 				{"Missing for intoto v0.0.1 entries"}
 			</SyntaxHighlighter>
-			<Text
-				component={TextVariants.h5}
+			<Content
+				component={ContentVariants.h5}
 				style={{ paddingTop: "1.5em", paddingBottom: "1.5em" }}
 			>
 				{publicKey.title}
-			</Text>
+			</Content>
 			<SyntaxHighlighter
 				language="yaml"
 				style={atomDark}
