@@ -34,7 +34,7 @@ const Home: NextPage<HomeProps> = ({ NEXT_PUBLIC_REKOR_DEFAULT_DOMAIN }) => {
 	return (
 		<RekorClientProvider initialDomain={NEXT_PUBLIC_REKOR_DEFAULT_DOMAIN}>
 			<Page
-				header={
+				masthead={
 					<Masthead>
 						<MastheadMain>
 							<Link href={"/"}>
@@ -56,12 +56,12 @@ const Home: NextPage<HomeProps> = ({ NEXT_PUBLIC_REKOR_DEFAULT_DOMAIN }) => {
 							>
 								<ToolbarContent id={"masthead-toolbar"}>
 									<ToolbarGroup
-										variant="icon-button-group"
-										align={{ default: "alignRight" }}
-										spacer={{ default: "spacerNone", md: "spacerMd" }}
+										variant="action-group"
+										align={{ default: "alignEnd" }}
+										gap={{ default: "gapNone", md: "gapMd" }}
 									>
 										<ToolbarGroup
-											variant="icon-button-group"
+											variant="action-group"
 											visibility={{ default: "hidden", lg: "visible" }}
 										>
 											<ToolbarItem>

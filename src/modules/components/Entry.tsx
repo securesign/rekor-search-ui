@@ -27,28 +27,36 @@ import {
 	Grid,
 	GridItem,
 	Panel,
-	Text,
-	TextVariants,
+	Content,
+	ContentVariants,
 } from "@patternfly/react-core";
 import { IntotoViewer001 } from "./Intoto001";
 import { IntotoViewer002 } from "./Intoto002";
 
-const DUMP_OPTIONS: jsyaml.DumpOptions = {
-	replacer: (key, value) => {
-		if (Convert.isBase64(value)) {
-			try {
-				let decodedVal = window.atob(value);
-				if (decodedVal.startsWith("-----BEGIN")) {
-					return decodedVal;
-				}
-				return load(decodedVal);
-			} catch (e) {
-				return value;
-			}
+function decodeBase64Values(value: unknown): unknown {
+	if (typeof value === "string" && Convert.isBase64(value)) {
+		try {
+			const decodedVal = window.atob(value);
+			return decodedVal.startsWith("-----BEGIN")
+				? decodedVal
+				: load(decodedVal);
+		} catch (e) {
+			return value;
 		}
-		return value;
-	},
-};
+	}
+	if (Array.isArray(value)) {
+		return value.map(decodeBase64Values);
+	}
+	if (value !== null && typeof value === "object") {
+		return Object.fromEntries(
+			Object.entries(value).map(([key, item]) => [
+				key,
+				decodeBase64Values(item),
+			]),
+		);
+	}
+	return value;
+}
 
 /**
  * Return a parsed JSON object of the provided content.
@@ -83,9 +91,9 @@ export function EntryCard({
 				style={{ margin: "inherit 1em", ...dividerProps }}
 			/>
 			<FlexItem>
-				<Text component={TextVariants.h3}>{title}</Text>
-				<Text
-					component={TextVariants.p}
+				<Content component={ContentVariants.h3}>{title}</Content>
+				<Content
+					component={ContentVariants.p}
 					style={{
 						overflow: "hidden",
 						textOverflow: "ellipsis",
@@ -95,7 +103,7 @@ export function EntryCard({
 					}}
 				>
 					{content}
-				</Text>
+				</Content>
 			</FlexItem>
 		</Flex>
 	);
@@ -153,8 +161,8 @@ export function Entry({ entry }: { entry: LogEntry }) {
 	return (
 		<Card style={{ margin: "1.5em auto 2em" }}>
 			<CardBody>
-				<Text
-					component={TextVariants.h2}
+				<Content
+					component={ContentVariants.h2}
 					style={{
 						margin: "1.25em auto",
 						overflow: "hidden",
@@ -168,7 +176,7 @@ export function Entry({ entry }: { entry: LogEntry }) {
 					>
 						{uuid}
 					</Link>
-				</Text>
+				</Content>
 				<Divider />
 				<Grid hasGutter={true}>
 					<GridItem sm={3}>
@@ -210,42 +218,44 @@ export function Entry({ entry }: { entry: LogEntry }) {
 					<Fragment>
 						<Accordion>
 							<>
-								<AccordionItem>
+								<AccordionItem isExpanded={expanded.includes("body-content")}>
 									<AccordionToggle
 										id={"body-header"}
 										aria-controls="body-content"
-										isExpanded={!parsed}
 										onClick={() => {
 											toggle("body-content");
 										}}
 									>
-										<Text>Raw Body</Text>
+										<Content>Raw Body</Content>
 									</AccordionToggle>
 									<AccordionContent
-										isHidden={!expanded.includes("body-content")}
+										id="body-content"
+										aria-labelledby="body-header"
 									>
 										<SyntaxHighlighter
 											language="yaml"
 											style={atomDark}
 										>
-											{dump(body, DUMP_OPTIONS)}
+											{dump(decodeBase64Values(body))}
 										</SyntaxHighlighter>
 									</AccordionContent>
 								</AccordionItem>
 								{attestation && (
-									<AccordionItem>
+									<AccordionItem
+										isExpanded={expanded.includes("attestation-content")}
+									>
 										<AccordionToggle
 											aria-controls="attestation-content"
 											id="attestation-header"
-											isExpanded={!parsed}
 											onClick={() => {
 												toggle("attestation-content");
 											}}
 										>
-											<Text>Attestation</Text>
+											<Content>Attestation</Content>
 										</AccordionToggle>
 										<AccordionContent
-											isHidden={!expanded.includes("attestation-content")}
+											id="attestation-content"
+											aria-labelledby="attestation-header"
 										>
 											<SyntaxHighlighter
 												language="yaml"
@@ -257,19 +267,21 @@ export function Entry({ entry }: { entry: LogEntry }) {
 									</AccordionItem>
 								)}
 								{obj.verification && (
-									<AccordionItem>
+									<AccordionItem
+										isExpanded={expanded.includes("verification-content")}
+									>
 										<AccordionToggle
 											aria-controls="verification-content"
 											id={"verification-header"}
-											isExpanded={!parsed}
 											onClick={() => {
 												toggle("verification-content");
 											}}
 										>
-											<Text>Verification</Text>
+											<Content>Verification</Content>
 										</AccordionToggle>
 										<AccordionContent
-											isHidden={!expanded.includes("verification-content")}
+											id="verification-content"
+											aria-labelledby="verification-header"
 										>
 											<SyntaxHighlighter
 												language="yaml"

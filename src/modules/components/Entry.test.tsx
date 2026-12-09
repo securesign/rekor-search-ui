@@ -1,4 +1,7 @@
 jest.mock("react-syntax-highlighter/dist/cjs/styles/prism", () => ({}));
+jest.mock("../x509/decode", () => ({
+	decodex509: jest.fn(),
+}));
 jest.mock("../utils/date", () => ({
 	toRelativeDateString: jest.fn().mockReturnValue("Some Date"),
 }));
@@ -43,7 +46,7 @@ describe("Entry", () => {
 	it("renders and toggles the accordion content", () => {
 		render(<Entry entry={mockEntry} />);
 
-		expect(screen.getByText("apiVersion")).not.toBeVisible();
+		expect(screen.getByText(/apiVersion/)).not.toBeVisible();
 
 		// check if UUID link is rendered
 		expect(screen.getByText("someUuid")).toBeInTheDocument();
@@ -53,7 +56,7 @@ describe("Entry", () => {
 		fireEvent.click(toggleButton);
 
 		// now the accordion content should be visible
-		expect(screen.getByText("apiVersion")).toBeVisible();
+		expect(screen.getByText(/apiVersion/)).toBeVisible();
 	});
 });
 

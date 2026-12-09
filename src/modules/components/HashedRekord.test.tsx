@@ -53,7 +53,7 @@ describe("HashedRekordViewer", () => {
 
 		expect(
 			screen.getByText(
-				/'-----BEGIN CERTIFICATE-----Mocked Certificate-----END CERTIFICATE-----'/,
+				/-----BEGIN CERTIFICATE-----Mocked Certificate-----END CERTIFICATE-----/,
 			),
 		).toBeInTheDocument();
 	});

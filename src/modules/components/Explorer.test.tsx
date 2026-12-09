@@ -3,6 +3,9 @@ import { NextRouter, useRouter } from "next/router";
 jest.mock("next/router", () => ({
 	useRouter: jest.fn(),
 }));
+jest.mock("../x509/decode", () => ({
+	decodex509: jest.fn(),
+}));
 
 beforeEach(() => {
 	jest.resetAllMocks();
@@ -14,7 +17,7 @@ beforeEach(() => {
 	}));
 });
 
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { RekorClientProvider } from "../api/context";
 import { Explorer } from "./Explorer";
 
@@ -57,7 +60,7 @@ describe("Explorer", () => {
 		expect(mockRouter.push).not.toHaveBeenCalled();
 	});
 
-	it("displays loading indicator when fetching data", async () => {
+	it("requires a search value before fetching data", async () => {
 		render(
 			<RekorClientProvider>
 				<Explorer />
@@ -67,14 +70,6 @@ describe("Explorer", () => {
 		const button = screen.getByText("Search");
 		fireEvent.click(button);
 
-		await waitFor(() => expect(screen.queryByRole("status")).toBeNull());
-
-		expect(
-			screen
-				.findByLabelText("Showing" || "No matching entries found")
-				.then(res => {
-					expect(res).toBeInTheDocument();
-				}),
-		);
+		expect(await screen.findByText("A value is required")).toBeInTheDocument();
 	});
 });

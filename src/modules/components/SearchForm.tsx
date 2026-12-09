@@ -179,7 +179,7 @@ export function SearchForm({ defaultValues, onSubmit, isLoading }: FormProps) {
 								<FormGroup
 									label={"Attribute"}
 									fieldId={"rekor-search-attribute"}
-									labelIcon={
+									labelHelp={
 										<Popover
 											bodyContent={
 												inputConfigByAttribute[watchAttribute].tooltipText
