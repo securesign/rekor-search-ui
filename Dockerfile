@@ -1,5 +1,5 @@
 # Builder Stage
-FROM registry.redhat.io/ubi9/nodejs-24-minimal@sha256:d61174601fc7035a21a43b74e3af25cfe97f1c37de21ea11badee2de6ffeb926 as builder
+FROM registry.redhat.io/ubi9/nodejs-24-minimal@sha256:48c70c95bf6b80cf679c85c9e0fd5b380103ae8e41ebbca34b070fa0d880925a as builder
 USER root
 
 COPY package.json package-lock.json ./
@@ -13,7 +13,7 @@ COPY . .
 RUN npm run build
 
 # Production Stage
-FROM registry.redhat.io/ubi9/nodejs-24-minimal@sha256:d61174601fc7035a21a43b74e3af25cfe97f1c37de21ea11badee2de6ffeb926 as production
+FROM registry.redhat.io/ubi9/nodejs-24-minimal@sha256:48c70c95bf6b80cf679c85c9e0fd5b380103ae8e41ebbca34b070fa0d880925a as production
 USER 1001
 EXPOSE 3000
 
